@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { productAnchorId, resolveProductCatalogHash } from "@/lib/product-links";
 import { categories, money, type Product } from "@/lib/store";
 import { ProductCard } from "./product-card";
 import styles from "./product-catalog.module.css";
@@ -442,6 +443,8 @@ export function ProductCatalog({
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_PRODUCTS);
+  const [linkedProduct, setLinkedProduct] = useState<{ anchor: string } | null>(null);
+  const [productLinkError, setProductLinkError] = useState<"ambiguous" | "missing" | null>(null);
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const showWatchSubtypeFilter = category === "Relojes";
   const showBraceletSubtypeFilter = category === "Pulseras";
@@ -488,41 +491,52 @@ export function ProductCatalog({
   }, []);
 
   useEffect(() => {
-    if (!window.location.hash.startsWith("#producto-")) return;
+    let frame = 0;
 
-    let requestedAnchor = window.location.hash.slice("#producto-".length);
+    function revealLinkedProduct() {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        const result = resolveProductCatalogHash(window.location.hash, products);
+        if (typeof result !== "number") {
+          setLinkedProduct(null);
+          setProductLinkError(result);
+          return;
+        }
 
-    try {
-      requestedAnchor = decodeURIComponent(requestedAnchor);
-    } catch {
-      // Conservamos el valor original si el enlace trae una codificación vieja.
+        // The linked piece may be outside the active filters or first page.
+        setCategory("Todo");
+        setMaterial("Todos");
+        setWatchSubtype("Todos");
+        setBraceletSubtype("Todos");
+        setAudienceSubtype("Todos");
+        setQuery("");
+        setSort("featured");
+        setFiltersOpen(false);
+        setSuggestionsOpen(false);
+        setProductLinkError(null);
+        setVisibleCount((count) =>
+          Math.max(count, Math.ceil((result + 1) / INITIAL_VISIBLE_PRODUCTS) *
+            INITIAL_VISIBLE_PRODUCTS),
+        );
+        setLinkedProduct({ anchor: productAnchorId(products[result]) });
+      });
     }
 
-    const productIndex = products.findIndex(
-      (product) =>
-        (product.growthSlug || String(product.id)) === requestedAnchor,
-    );
-
-    if (productIndex < 0) return;
-
-    const revealProductFrame = window.requestAnimationFrame(() => {
-      setVisibleCount(
-        Math.max(
-          INITIAL_VISIBLE_PRODUCTS,
-          Math.ceil((productIndex + 1) / INITIAL_VISIBLE_PRODUCTS) *
-            INITIAL_VISIBLE_PRODUCTS,
-        ),
-      );
-
-      window.requestAnimationFrame(() => {
-        document
-          .getElementById(`producto-${requestedAnchor}`)
-          ?.scrollIntoView({ block: "center" });
-      });
-    });
-
-    return () => window.cancelAnimationFrame(revealProductFrame);
+    revealLinkedProduct();
+    window.addEventListener("hashchange", revealLinkedProduct);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", revealLinkedProduct);
+    };
   }, [products]);
+
+  useEffect(() => {
+    if (!linkedProduct) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(linkedProduct.anchor)?.scrollIntoView({ block: "center" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [linkedProduct]);
 
   useEffect(() => {
     document.body.classList.toggle("filters-open", filtersOpen);
@@ -694,6 +708,14 @@ export function ProductCatalog({
           Joyas, relojes y regalos especiales. La disponibilidad y los precios
           finales se confirman por WhatsApp.
         </p>
+
+        {productLinkError && (
+          <p role="status">
+            {productLinkError === "ambiguous"
+              ? "Este enlace antiguo coincide con más de un producto. Buscá la pieza en el catálogo para ver sus fotos."
+              : "No encontramos el producto de este enlace. Podés buscarlo en el catálogo."}
+          </p>
+        )}
 
         <div className="catalog-search-shell" ref={searchContainerRef}>
           <label className="catalog-search">

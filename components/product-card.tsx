@@ -26,6 +26,7 @@ import {
   trackProductConsultation,
   trackProductView,
 } from "@/lib/analytics";
+import { productAnchorId, productCatalogHash } from "@/lib/product-links";
 import { type Product, money, whatsappHref } from "@/lib/store";
 
 import { observeMotionElement } from "./motion-reveal";
@@ -74,8 +75,7 @@ export function ProductCard({
     galleryImages[activeImageIndex] ??
     galleryImages[0] ?? { src: product.image, alt: product.name };
 
-  const productAnchor = product.growthSlug || String(product.id);
-  const productPublicUrl = `${SITE_URL}/productos#producto-${encodeURIComponent(productAnchor)}`;
+  const productPublicUrl = `${SITE_URL}/productos${productCatalogHash(product)}`;
 
   const consultationMessage = [
     "Hola Dela Rosa, quiero consultar por este producto:",
@@ -382,7 +382,7 @@ export function ProductCard({
   return (
     <>
       <article
-        id={`producto-${productAnchor}`}
+        id={productAnchorId(product)}
         ref={cardRef}
         data-growth-product-slug={product.growthSlug || String(product.id)}
         className={`product-card ${
