@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { availableSeoCollections, seoCollectionHref } from "@/lib/seo-collections";
+import { indexableProduct, productDetailPath } from "@/lib/product-links";
 import { getProducts } from "@/sanity/lib/products";
 import { INDEXABLE_ROUTES, SITE_URL } from "@/lib/seo";
 
@@ -26,6 +27,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: route === "/productos" ? "daily" : "weekly",
     priority: priorities[route],
   }));
-  const collections = availableSeoCollections(await getProducts());
-  return [...ordinary, ...collections.map((collection) => ({ url: `${SITE_URL}${seoCollectionHref(collection.slug)}`, lastModified, changeFrequency: "weekly" as const, priority: 0.8 }))];
+  const products = await getProducts();
+  const collections = availableSeoCollections(products);
+  const productRoutes = [...new Set(products.filter(indexableProduct).map(productDetailPath))].map((route) => ({url: `${SITE_URL}${route}`, changeFrequency: "weekly" as const, priority: 0.6}));
+  return [...ordinary, ...collections.map((collection) => ({ url: `${SITE_URL}${seoCollectionHref(collection.slug)}`, changeFrequency: "weekly" as const, priority: 0.8 })), ...productRoutes];
 }

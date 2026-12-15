@@ -23,6 +23,7 @@ import {
   useState,
 } from "react";
 
+import { productDetailPath } from "@/lib/product-links";
 import { money, type Product, whatsappHref } from "@/lib/store";
 import type { SiteSettings } from "@/sanity/lib/site-content";
 
@@ -82,15 +83,7 @@ function productSearchText(product: Product) {
   );
 }
 
-function productHref(product: Product) {
-  const slug = product.growthSlug?.trim();
-
-  if (slug) {
-    return `/producto/${encodeURIComponent(slug)}`;
-  }
-
-  return "/productos";
-}
+function productHref(product: Product) { return productDetailPath(product); }
 
 export function SiteChrome({
   children,

@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { productAnchorId, resolveProductCatalogHash } from "@/lib/product-links";
+import { productAnchorId, productDetailPath, resolveProductCatalogHash } from "@/lib/product-links";
 import { categories, money, type Product } from "@/lib/store";
 import { ProductCard } from "./product-card";
 import styles from "./product-catalog.module.css";
@@ -760,11 +760,7 @@ export function ProductCatalog({
                 {suggestedProducts.map((product) => (
                   <Link
                     className="catalog-search-suggestion"
-                    href={
-                      product.growthSlug
-                        ? `/producto/${encodeURIComponent(product.growthSlug)}`
-                        : "/productos"
-                    }
+                    href={productDetailPath(product)}
                     key={String(product.id)}
                     onClick={() => setSuggestionsOpen(false)}
                   >

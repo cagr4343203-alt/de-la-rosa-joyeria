@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   ChevronLeft,
   ChevronRight,
@@ -26,7 +27,7 @@ import {
   trackProductConsultation,
   trackProductView,
 } from "@/lib/analytics";
-import { productAnchorId, productCatalogHash } from "@/lib/product-links";
+import { productAnchorId, productCatalogHash, productDetailPath } from "@/lib/product-links";
 import { type Product, money, whatsappHref } from "@/lib/store";
 
 import { observeMotionElement } from "./motion-reveal";
@@ -493,7 +494,7 @@ export function ProductCard({
             {product.category} · {product.material}
           </p>
 
-          <h3>{product.name}</h3>
+          <h3><Link href={productDetailPath(product)} title={`Ver detalles de ${product.name}`}>{product.name}</Link></h3>
 
           {product.description && (
             <span>{product.description}</span>

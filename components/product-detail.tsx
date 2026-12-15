@@ -15,6 +15,8 @@ import {
   whatsappHref,
 } from "@/lib/store";
 
+import { productDetailPath } from "@/lib/product-links";
+import { SITE_URL } from "@/lib/seo";
 import styles from "./product-detail.module.css";
 import { useStore } from "./store-context";
 
@@ -147,6 +149,8 @@ export function ProductDetail({
     product.price > 0
       ? `Precio publicado: ${money(product.price)}.`
       : "Quiero consultar el precio.",
+    "",
+    `Ver producto y todas sus fotos: ${SITE_URL}${productDetailPath(product)}`,
     "",
     "¿Me confirman disponibilidad, por favor?",
   ].join("\n");
@@ -400,16 +404,10 @@ export function ProductDetail({
 
               <div className={styles.recommendedGrid}>
                 {recommendedProducts.map((item) => {
-                  const slug = item.growthSlug?.trim();
-
                   return (
                     <Link
                       key={String(item.id)}
-                      href={
-                        slug
-                          ? `/producto/${encodeURIComponent(slug)}`
-                          : "/productos"
-                      }
+                      href={productDetailPath(item)}
                       className={styles.recommendedCard}
                     >
                       <div className={styles.recommendedImage}>
