@@ -7,7 +7,7 @@ const measurementId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
 
 export function GoogleAnalytics() {
   const choice = useAnalyticsChoice();
-  if (!measurementId || choice !== "accepted") {
+  if (!measurementId || (choice === "rejected" || choice === "loading")) {
     return null;
   }
 

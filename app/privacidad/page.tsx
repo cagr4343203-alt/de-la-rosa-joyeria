@@ -27,12 +27,12 @@ export default async function PrivacyPage() {
       </section>
       <section>
         <h2>2. Para qué se utilizan</h2>
-        <p>Para responder consultas, confirmar disponibilidad y precios, coordinar pedidos y reservas y brindar atención al cliente. Con tu autorización, las herramientas estadísticas permiten entender el uso de la web y mejorar la experiencia. Si recibís comunicaciones promocionales, podés solicitar dejar de recibirlas por el mismo canal.</p>
+        <p>Para responder consultas, confirmar disponibilidad y precios, coordinar pedidos y reservas y brindar atención al cliente. Las herramientas estadísticas opcionales permiten entender el uso de la web y mejorar la experiencia. Si recibís comunicaciones promocionales, podés solicitar dejar de recibirlas por el mismo canal.</p>
       </section>
       <section>
         <h2>3. Cookies y almacenamiento local</h2>
         <p>El carrito conserva tu selección en el navegador. Al preparar un enlace de pedido, el sistema Growth puede asociar un identificador técnico del navegador con los productos y cantidades seleccionados; quien tenga ese enlace podrá consultar su resumen. No lo compartas públicamente si querés mantener tu selección privada. Estas funciones y el registro de tus preferencias de privacidad son independientes de las estadísticas.</p>
-        <p>Si aceptás las estadísticas, Google Analytics y Growth Agency pueden registrar páginas visitadas, dispositivo o navegador, ubicación aproximada, origen de la visita, búsquedas e interacciones con productos, carrito y botones de contacto. Utilizan cookies o identificadores del navegador y de sesión para producir informes. Podés cambiar tu decisión en cualquier momento, sin perder el acceso al catálogo, carrito o reservas.</p>
+        <p>Mientras las estadísticas estén habilitadas, Google Analytics y Growth Agency pueden registrar páginas visitadas, dispositivo o navegador, ubicación aproximada, origen de la visita, búsquedas e interacciones con productos, carrito y botones de contacto. Utilizan cookies o identificadores del navegador y de sesión para producir informes. Las estadísticas están habilitadas de forma predeterminada. Podés desactivarlas en cualquier momento, sin perder el acceso al catálogo, carrito o reservas.</p>
         <PrivacyPreferences />
         <p>Más detalles en nuestra <Link href="/cookies">política de cookies</Link>. También podés eliminar cookies y datos del sitio desde los ajustes del navegador. Esto puede borrar tu carrito o tus preferencias. Consultá <a href="https://policies.google.com/technologies/partner-sites?hl=es" target="_blank" rel="noreferrer">cómo Google utiliza los datos de sitios que usan sus servicios</a> y, si querés, el <a href="https://tools.google.com/dlpage/gaoptout?hl=es" target="_blank" rel="noreferrer">complemento de inhabilitación de Google Analytics</a>.</p>
       </section>
@@ -47,7 +47,7 @@ export default async function PrivacyPage() {
       </section>
       <section>
         <h2>6. Tus derechos y contacto</h2>
-        <p>Podés solicitar acceso, rectificación o eliminación de tus datos personales cuando corresponda, así como oponerte a usos promocionales y retirar tu autorización para estadísticas. Para solicitudes sobre privacidad, contactá a Dela Rosa por su <a href={whatsappHref("Hola Dela Rosa, quisiera consultar sobre la privacidad de mis datos.", settings.whatsappNumber)} target="_blank" rel="noreferrer">WhatsApp oficial</a> o visitá la <Link href="/ubicacion">página de ubicación y contacto</Link>.</p>
+        <p>Podés solicitar acceso, rectificación o eliminación de tus datos personales cuando corresponda, así como oponerte a usos promocionales y desactivar las estadísticas. Para solicitudes sobre privacidad, contactá a Dela Rosa por su <a href={whatsappHref("Hola Dela Rosa, quisiera consultar sobre la privacidad de mis datos.", settings.whatsappNumber)} target="_blank" rel="noreferrer">WhatsApp oficial</a> o visitá la <Link href="/ubicacion">página de ubicación y contacto</Link>.</p>
       </section>
       <section>
         <h2>7. Cambios de esta política</h2>

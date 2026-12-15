@@ -20,12 +20,12 @@ export function PrivacyPreferences() {
     <section className={styles.preferences} aria-label="Preferencias de privacidad">
       <div>
         <strong>Preferencias de estadísticas</strong>
-        <p>Usamos cookies y tecnologías similares para el carrito y, con tu permiso, para medir visitas e interacciones. Podés rechazar las estadísticas y seguir comprando normalmente.</p>
-        <p role="status">Estado: {choice === "accepted" ? "Estadísticas aceptadas" : choice === "rejected" ? "Estadísticas rechazadas" : "Todavía no elegiste; las estadísticas están desactivadas."}</p>
+        <p>Usamos tecnologías necesarias para el carrito y estadísticas opcionales para medir visitas e interacciones. Las estadísticas están habilitadas por defecto; podés desactivarlas sin afectar tus compras.</p>
+        <p role="status">Estado: {choice === "loading" ? "Cargando preferencia…" : choice === "rejected" ? "Estadísticas desactivadas" : "Estadísticas activadas"}</p>
       </div>
       <div className={styles.actions}>
-        <button type="button" aria-pressed={choice === "rejected"} onClick={() => setAnalyticsChoice("rejected")}>Rechazar estadísticas</button>
-        <button type="button" aria-pressed={choice === "accepted"} onClick={() => setAnalyticsChoice("accepted")}>Aceptar estadísticas</button>
+        <button type="button" aria-pressed={choice === "rejected"} onClick={() => setAnalyticsChoice("rejected")}>Desactivar estadísticas</button>
+        <button type="button" aria-pressed={choice !== "loading" && choice !== "rejected"} onClick={() => setAnalyticsChoice("accepted")}>Activar estadísticas</button>
       </div>
     </section>
   );

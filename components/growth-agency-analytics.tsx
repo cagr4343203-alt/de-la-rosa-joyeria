@@ -19,7 +19,7 @@ export function GrowthAgencyAnalytics() {
   const choice = useAnalyticsChoice();
 
   useEffect(() => {
-    if (choice === "accepted") trackGrowthAgencyEvent("page_view", "website");
+    if (choice === "accepted" || choice === "pending") trackGrowthAgencyEvent("page_view", "website");
   }, [pathname, choice]);
 
   useEffect(() => {

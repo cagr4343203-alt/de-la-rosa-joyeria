@@ -12,12 +12,12 @@ export function readAnalyticsChoice(): AnalyticsChoice {
     const value = window.localStorage.getItem(COOKIE_PREFERENCE_KEY);
     return value === "accepted" || value === "rejected" ? value : "pending";
   } catch {
-    return "pending";
+    return "rejected";
   }
 }
 
 export function analyticsAllowed() {
-  return readAnalyticsChoice() === "accepted";
+  return typeof window !== "undefined" && readAnalyticsChoice() !== "rejected";
 }
 
 function syncGoogleFlag() {
