@@ -137,4 +137,5 @@ export const INDEXABLE_ROUTES = [
   "/nosotros",
   "/reservas",
   "/ubicacion",
+  "/privacidad",
 ] as const;

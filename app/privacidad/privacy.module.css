@@ -1,0 +1,9 @@
+.page{width:min(880px,100%);margin:0 auto;padding:clamp(36px,6vw,78px) 24px 72px;color:var(--ink)}
+.page h1{font-family:var(--serif);font-size:clamp(32px,5vw,56px);font-weight:400;line-height:1.12;margin:12px 0}
+.page .date{font-size:13px;color:var(--muted);margin-bottom:24px}
+.page p{font-size:16px;line-height:1.75;color:var(--muted);margin:10px 0}
+.page h2{font-family:var(--serif);font-size:clamp(21px,3vw,27px);font-weight:500;margin:0 0 10px}
+.page > section{padding:24px 0;border-top:1px solid var(--line)}
+.page a{color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.page a:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
+@media(max-width:600px){.page{padding:30px 18px 58px}.page p{font-size:15px}}

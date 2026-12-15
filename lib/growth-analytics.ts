@@ -7,6 +7,8 @@ import {
   getGrowthVisitorId,
 } from "@/lib/growth-api";
 
+import { analyticsAllowed } from "@/lib/privacy-preferences";
+
 const SESSION_STORAGE_KEY = "delaRosaGrowthSessionId";
 
 function anonymousId(storage: Storage, key: string) {
@@ -34,7 +36,7 @@ export function trackGrowthAgencyEvent(
   source: string,
   productSlug?: string | null,
 ) {
-  if (typeof window === "undefined") return Promise.resolve();
+  if (typeof window === "undefined" || !analyticsAllowed()) return Promise.resolve();
 
   return fetch(`${GROWTH_API_URL}/rest/v1/rpc/track_public_event`, {
     method: "POST",
@@ -47,7 +49,7 @@ export function trackGrowthAgencyEvent(
       requested_event_type: eventType,
       requested_visitor_id: getGrowthVisitorId(),
       requested_session_id: anonymousId(sessionStorage, SESSION_STORAGE_KEY),
-      requested_page_path: `${window.location.pathname}${window.location.search}`.slice(0, 240),
+      requested_page_path: window.location.pathname.slice(0, 240),
       requested_source: String(source || "website").slice(0, 80),
       requested_product_slug: productSlug || null,
       requested_referrer_host: referrerHost().slice(0, 240),

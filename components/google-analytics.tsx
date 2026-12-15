@@ -1,9 +1,13 @@
+"use client";
+
 import Script from "next/script";
+import { useAnalyticsChoice } from "./privacy-preferences";
 
 const measurementId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
 
 export function GoogleAnalytics() {
-  if (!measurementId) {
+  const choice = useAnalyticsChoice();
+  if (!measurementId || choice !== "accepted") {
     return null;
   }
 
@@ -18,7 +22,8 @@ export function GoogleAnalytics() {
           window.dataLayer = window.dataLayer || [];
           function gtag(){window.dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', '${measurementId}', { anonymize_ip: true });
+          gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+          gtag('config', '${measurementId}', { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: window.location.origin + window.location.pathname });
         `}
       </Script>
     </>

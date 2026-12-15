@@ -1,6 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { trackReservationClick } from "@/lib/analytics";
+import { trackGrowthAgencyEvent } from "@/lib/growth-analytics";
 import {
   ArrowUpRight,
   CalendarDays,
@@ -157,20 +160,25 @@ export function ReservationPageContent({
               rows={3}
             />
           </label>
-          <a
+          <button
+            type="button"
             className={`reservation-submit ${ready ? "" : "is-disabled"}`}
-            href={ready ? reservationUrl : undefined}
-            target="_blank"
-            rel="noreferrer"
-            aria-disabled={!ready}
+            disabled={!ready}
+            onClick={() => {
+              if (!ready) return;
+              trackReservationClick("reservation_form");
+              void trackGrowthAgencyEvent("whatsapp_click", "reservation_form");
+              window.open(reservationUrl, "_blank", "noopener,noreferrer");
+            }}
           >
             <MessageCircle size={18} />
             {content.buttonLabel}
             <ArrowUpRight size={17} />
-          </a>
+          </button>
           <p>
             <Check size={14} /> {content.paymentNotice}
           </p>
+          <p>Los datos de tu solicitud se comparten por WhatsApp. <Link href="/privacidad" style={{textDecoration: "underline"}}>Política de privacidad</Link>.</p>
         </form>
       </section>
 

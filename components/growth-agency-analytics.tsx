@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { useAnalyticsChoice } from "./privacy-preferences";
 import { trackGrowthAgencyEvent } from "@/lib/growth-analytics";
 
 function socialNetwork(url: URL) {
@@ -15,10 +16,11 @@ function socialNetwork(url: URL) {
 
 export function GrowthAgencyAnalytics() {
   const pathname = usePathname();
+  const choice = useAnalyticsChoice();
 
   useEffect(() => {
-    trackGrowthAgencyEvent("page_view", "website");
-  }, [pathname]);
+    if (choice === "accepted") trackGrowthAgencyEvent("page_view", "website");
+  }, [pathname, choice]);
 
   useEffect(() => {
     function handleClick(event: MouseEvent) {

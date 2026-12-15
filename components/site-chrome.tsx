@@ -28,6 +28,7 @@ import type { SiteSettings } from "@/sanity/lib/site-content";
 
 import searchStyles from "./site-search.module.css";
 import { CartDrawer, useStore } from "./store-context";
+import { PrivacyPreferences } from "./privacy-preferences";
 
 const navItems = [
   { href: "/", label: "Inicio", hint: "Descubrí Dela Rosa" },
@@ -911,6 +912,7 @@ export function SiteChrome({
         tabIndex={-1}
       />
 
+      <PrivacyPreferences banner />
       <main className="site-main">{children}</main>
 
       <footer className="site-footer">
@@ -933,6 +935,7 @@ export function SiteChrome({
           <Link href="/combos">Combos</Link>
           <Link href="/reservas">Reservar perforación</Link>
           <Link href="/nosotros">Nuestra historia</Link>
+          <Link href="/privacidad">Política de privacidad y cookies</Link>
         </div>
 
         <div className="footer-links">

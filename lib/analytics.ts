@@ -1,6 +1,8 @@
 import type { CartLine } from "@/lib/store";
 import { trackGrowthAgencyEvent } from "@/lib/growth-analytics";
 
+import { analyticsAllowed } from "@/lib/privacy-preferences";
+
 export type AnalyticsParameters = Record<string, unknown>;
 
 declare global {
@@ -21,7 +23,7 @@ export function trackEvent(
   eventName: string,
   parameters: AnalyticsParameters = {},
 ) {
-  if (typeof window === "undefined") {
+  if (typeof window === "undefined" || !analyticsAllowed()) {
     return;
   }
 
@@ -97,7 +99,7 @@ export function trackSearch(
   resultsCount: number,
 ) {
   trackEvent("busqueda_producto", {
-    search_term: searchTerm,
+    search_length: searchTerm.trim().length,
     results_count: resultsCount,
   });
 }
@@ -180,7 +182,7 @@ export function trackCartWhatsAppCheckout(
       ? "yes"
       : "no",
     contact_method: "whatsapp",
-    order_summary_url: orderSummaryUrl ?? "",
+    order_summary_shared: Boolean(orderSummaryUrl),
     items,
   };
 
