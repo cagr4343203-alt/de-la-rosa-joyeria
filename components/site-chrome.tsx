@@ -28,7 +28,6 @@ import type { SiteSettings } from "@/sanity/lib/site-content";
 
 import searchStyles from "./site-search.module.css";
 import { CartDrawer, useStore } from "./store-context";
-import { PrivacyPreferences } from "./privacy-preferences";
 import legalFooterStyles from "./legal-footer.module.css";
 
 const navItems = [
@@ -913,7 +912,6 @@ export function SiteChrome({
         tabIndex={-1}
       />
 
-      <PrivacyPreferences banner />
       <main className="site-main">{children}</main>
 
       <footer className="site-footer">

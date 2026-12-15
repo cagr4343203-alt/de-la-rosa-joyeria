@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import {
   type AnalyticsChoice,
@@ -14,22 +13,8 @@ export function useAnalyticsChoice() {
   return useSyncExternalStore<AnalyticsChoice | "loading">(subscribeAnalyticsChoice, readAnalyticsChoice, () => "loading");
 }
 
-export function PrivacyPreferences({ banner = false }: { banner?: boolean }) {
+export function PrivacyPreferences() {
   const choice = useAnalyticsChoice();
-  if (banner && choice !== "pending") return null;
-  if (banner) return (
-    <aside className={styles.banner} aria-label="Preferencias de privacidad">
-      <div className={styles.bannerHeading}>
-        <strong>Cookies y estadísticas</strong>
-        <Link href="/cookies">Más información</Link>
-      </div>
-      <p>Las estadísticas son opcionales. Elegí si querés permitirlas.</p>
-      <div className={styles.actions}>
-        <button type="button" onClick={() => setAnalyticsChoice("rejected")}>Rechazar</button>
-        <button type="button" onClick={() => setAnalyticsChoice("accepted")}>Aceptar</button>
-      </div>
-    </aside>
-  );
 
   return (
     <section className={styles.preferences} aria-label="Preferencias de privacidad">
