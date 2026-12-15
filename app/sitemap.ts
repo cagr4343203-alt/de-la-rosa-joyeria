@@ -8,7 +8,11 @@ const priorities: Record<(typeof INDEXABLE_ROUTES)[number], number> = {
   "/nosotros": 0.7,
   "/reservas": 0.8,
   "/ubicacion": 0.8,
+  "/terminos-y-condiciones": 0.3,
   "/privacidad": 0.3,
+  "/garantias-y-devoluciones": 0.3,
+  "/envios-y-entregas": 0.3,
+  "/cookies": 0.3,
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

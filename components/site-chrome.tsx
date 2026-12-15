@@ -29,6 +29,7 @@ import type { SiteSettings } from "@/sanity/lib/site-content";
 import searchStyles from "./site-search.module.css";
 import { CartDrawer, useStore } from "./store-context";
 import { PrivacyPreferences } from "./privacy-preferences";
+import legalFooterStyles from "./legal-footer.module.css";
 
 const navItems = [
   { href: "/", label: "Inicio", hint: "Descubrí Dela Rosa" },
@@ -935,7 +936,6 @@ export function SiteChrome({
           <Link href="/combos">Combos</Link>
           <Link href="/reservas">Reservar perforación</Link>
           <Link href="/nosotros">Nuestra historia</Link>
-          <Link href="/privacidad">Política de privacidad y cookies</Link>
         </div>
 
         <div className="footer-links">
@@ -960,6 +960,17 @@ export function SiteChrome({
             {settings.phone}
           </a>
         </div>
+
+        <section className={legalFooterStyles.legal} aria-labelledby="footer-legal-heading">
+          <h2 id="footer-legal-heading">Información legal</h2>
+          <nav aria-label="Información legal">
+            <Link href="/terminos-y-condiciones">Términos y condiciones</Link>
+            <Link href="/privacidad">Política de privacidad</Link>
+            <Link href="/garantias-y-devoluciones">Garantías y devoluciones</Link>
+            <Link href="/envios-y-entregas">Envíos y entregas</Link>
+            <Link href="/cookies">Política de cookies</Link>
+          </nav>
+        </section>
 
         <p className="footer-copy">
           <span>

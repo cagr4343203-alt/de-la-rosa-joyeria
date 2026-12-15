@@ -137,5 +137,9 @@ export const INDEXABLE_ROUTES = [
   "/nosotros",
   "/reservas",
   "/ubicacion",
+  "/terminos-y-condiciones",
   "/privacidad",
+  "/garantias-y-devoluciones",
+  "/envios-y-entregas",
+  "/cookies",
 ] as const;
