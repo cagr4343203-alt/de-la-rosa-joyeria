@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { availableSeoCollections, seoCollectionHref } from "@/lib/seo-collections";
+import { getProducts } from "@/sanity/lib/products";
 import { INDEXABLE_ROUTES, SITE_URL } from "@/lib/seo";
 
 const priorities: Record<(typeof INDEXABLE_ROUTES)[number], number> = {
@@ -15,13 +17,15 @@ const priorities: Record<(typeof INDEXABLE_ROUTES)[number], number> = {
   "/cookies": 0.3,
 };
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
 
-  return INDEXABLE_ROUTES.map((route) => ({
+  const ordinary: MetadataRoute.Sitemap = INDEXABLE_ROUTES.map((route) => ({
     url: `${SITE_URL}${route}`,
     lastModified,
     changeFrequency: route === "/productos" ? "daily" : "weekly",
     priority: priorities[route],
   }));
+  const collections = availableSeoCollections(await getProducts());
+  return [...ordinary, ...collections.map((collection) => ({ url: `${SITE_URL}${seoCollectionHref(collection.slug)}`, lastModified, changeFrequency: "weekly" as const, priority: 0.8 }))];
 }

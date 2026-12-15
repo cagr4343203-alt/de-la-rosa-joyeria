@@ -1,0 +1,4 @@
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px clamp(20px,6vw,85px);font-size:13px;color:var(--muted);background:var(--paper);border-bottom:1px solid var(--line)}
+.breadcrumb a,.visit a{text-decoration:underline;text-underline-offset:3px;color:var(--gold-deep)}
+.visit{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;padding:24px clamp(20px,6vw,85px);background:var(--paper);font-size:14px}
+.visit p{margin:0;color:var(--muted)}

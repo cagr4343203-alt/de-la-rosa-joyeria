@@ -1,3 +1,4 @@
+import { SeoCollectionLinks } from "@/components/seo-collection-links";
 import { ProductCatalog } from "@/components/product-catalog";
 import { getGrowthMaterials } from "@/lib/growth-api";
 import { getProducts } from "@/sanity/lib/products";
@@ -18,9 +19,9 @@ export default async function ProductsPage() {
   ]);
 
   return (
-    <ProductCatalog
-      products={products}
-      managedMaterials={managedMaterials}
-    />
+    <>
+      <ProductCatalog products={products} managedMaterials={managedMaterials} />
+      <SeoCollectionLinks products={products} />
+    </>
   );
 }

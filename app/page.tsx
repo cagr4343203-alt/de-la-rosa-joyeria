@@ -11,6 +11,7 @@ import {
   Watch,
 } from "lucide-react";
 import { MotionReveal } from "@/components/motion-reveal";
+import { SeoCollectionLinks } from "@/components/seo-collection-links";
 import { ProductCard } from "@/components/product-card";
 import { whatsappHref } from "@/lib/store";
 import {
@@ -192,6 +193,8 @@ export default async function Home() {
           ))}
         </div>
       </section>
+
+      <SeoCollectionLinks products={products} />
 
       <section className="home-section featured-section">
         <MotionReveal className="section-heading" distance={24}>

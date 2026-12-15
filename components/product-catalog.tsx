@@ -419,11 +419,13 @@ export function ProductCatalog({
   managedMaterials,
   initialCategory = "Todo",
   title = "Todos los productos",
+  introduction = "Joyas, relojes y regalos especiales. La disponibilidad y los precios finales se confirman por WhatsApp.",
 }: {
   products: Product[];
   managedMaterials: string[];
   initialCategory?: string;
   title?: string;
+  introduction?: string;
 }) {
   const [category, setCategory] = useState(() =>
     getInitialCategory(initialCategory),
@@ -705,8 +707,7 @@ export function ProductCatalog({
         <h1>{title}</h1>
 
         <p>
-          Joyas, relojes y regalos especiales. La disponibilidad y los precios
-          finales se confirman por WhatsApp.
+          {introduction}
         </p>
 
         {productLinkError && (
