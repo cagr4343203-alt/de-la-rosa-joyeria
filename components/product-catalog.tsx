@@ -73,12 +73,17 @@ const chainCategories = new Set([
   "Cadenas",
   "Cadena dama",
   "Cadena caballero",
+  "Cadena mujer",
 ]);
 const ringCategories = new Set([
   "Anillos",
   "Anillo dama",
   "Anillo caballero",
+  "Anillos alianzas oro 18 k",
+  "Anillos compromiso oro 18 k",
+  "Anillo oro 18 k",
 ]);
+const earringCategories = new Set(["Aros", "Aros de oro 18 k"]);
 const audienceSubtypeOptions: AudienceSubtype[] = [
   "Todos",
   "Dama",
@@ -134,6 +139,8 @@ function getInitialCategory(initialCategory: string) {
     return "Cadenas";
   }
 
+  if (earringCategories.has(initialCategory)) return "Aros";
+
   if (ringCategories.has(initialCategory)) {
     return "Anillos";
   }
@@ -170,6 +177,8 @@ function matchesCategory(
   if (selectedCategory === "Cadenas") {
     return chainCategories.has(productCategory);
   }
+
+  if (selectedCategory === "Aros") return earringCategories.has(productCategory);
 
   if (selectedCategory === "Anillos") {
     return ringCategories.has(productCategory);
